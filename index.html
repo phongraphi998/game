@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Topup | ศูนย์รวมการเติมเกมแห่งจักรวาล</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+        :root {
+            --bg: #030305;
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(0, 242, 255, 0.2);
+        }
+
+        body {
+            margin: 0; font-family: 'Kanit', sans-serif;
+            background: var(--bg); color: #fff; overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #111122 0%, #030305 100%);
+        }
+
+        /* Star Background Effect */
+        .stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { 
+            font-size: 1.5rem; font-weight: 800; color: var(--primary); 
+            text-shadow: 0 0 10px var(--primary); cursor: pointer;
+        }
+
+        /* Page Layout */
+        .page { display: none; padding: 2rem 5%; animation: slideUp 0.4s ease-out; }
+        .page.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Game Grid (Home Page) */
+        .game-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .game-card {
+            background: var(--glass); border-radius: 20px; border: 1px solid var(--border);
+            padding: 1rem; transition: 0.3s; cursor: pointer; text-align: center;
+        }
+        .game-card:hover { 
+            background: rgba(0, 242, 255, 0.1); transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+        }
+        .game-card img { width: 100%; border-radius: 15px; margin-bottom: 1rem; }
+
+        /* Form Controls */
+        .input-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; color: var(--primary); font-size: 0.9rem; }
+        input, select {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.07);
+            border: 1px solid var(--border); border-radius: 10px; color: white;
+            font-size: 1rem; outline: none;
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--border); }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border: none; padding: 12px 25px; border-radius: 10px;
+            color: white; font-weight: 600; cursor: pointer; width: 100%;
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+        .btn-back { background: none; border: 1px solid #555; margin-top: 10px; }
+
+        /* Cart & Summary */
+        .summary-box {
+            max-width: 600px; margin: 0 auto; background: var(--glass);
+            padding: 2rem; border-radius: 25px; border: 1px solid var(--border);
+        }
+        .item-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-container"></div>
+
+<nav>
+    <div class="logo" onclick="navigateTo('home-page')">🚀 SPACE TOPUP</div>
+    <div style="display: flex; gap: 20px;">
+        <div onclick="navigateTo('cart-page')" style="cursor:pointer;">
+            <i class="fas fa-shopping-basket"></i> <span id="cart-badge">0</span>
+        </div>
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<section id="home-page" class="page active">
+    <h1 style="text-align: center;">ยินดีต้อนรับสู่ <span style="color: var(--primary);">กาแล็กซีการเติมเงิน</span></h1>
+    <div class="game-grid">
+        <div class="game-card" onclick="openPackage('Genshin Impact', 'https://via.placeholder.com/200x250/000/0ff?text=Genshin')">
+            <img src="https://via.placeholder.com/200x250/000/0ff?text=Genshin" alt="Genshin">
+            <h3>Genshin Impact</h3>
+            <button class="btn">เลือกเกม</button>
+        </div>
+        <div class="game-card" onclick="openPackage('RoV', 'https://via.placeholder.com/200x250/000/70f?text=RoV')">
+            <img src="https://via.placeholder.com/200x250/000/70f?text=RoV" alt="RoV">
+            <h3>RoV</h3>
+            <button class="btn">เลือกเกม</button>
+        </div>
+        <div class="game-card" onclick="openPackage('Free Fire', 'https://via.placeholder.com/200x250/000/f00?text=FreeFire')">
+            <img src="https://via.placeholder.com/200x250/000/f00?text=FreeFire" alt="FreeFire">
+            <h3>Free Fire</h3>
+            <button class="btn">เลือกเกม</button>
+        </div>
+    </div>
+</section>
+
+<section id="package-page" class="page">
+    <div class="summary-box">
+        <h2 id="display-game-name">เลือกแพ็กเกจ</h2>
+        
+        <div class="input-group">
+            <label><i class="fas fa-fingerprint"></i> UID ผู้เล่น</label>
+            <input type="text" id="uid-input" placeholder="ใส่เลข UID ของคุณ">
+        </div>
+        
+        <div class="input-group">
+            <label><i class="fas fa-user-tag"></i> ชื่อในเกม (Nickname)</label>
+            <input type="text" id="ign-input" placeholder="ชื่อตัวละครในเกม">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-box-open"></i> เลือกจำนวนพอยท์/คริสตัล</label>
+            <select id="price-select">
+                <option value="50">50 บาท (Starter Pack)</option>
+                <option value="150">150 บาท (Warrior Pack)</option>
+                <option value="500">500 บาท (Commander Pack)</option>
+                <option value="1500">1,500 บาท (Overlord Pack)</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="addToCart()">เพิ่มลงตะกร้า</button>
+        <button class="btn btn-back" onclick="navigateTo('home-page')">ย้อนกลับ</button>
+    </div>
+</section>
+
+<section id="cart-page" class="page">
+    <div class="summary-box">
+        <h2><i class="fas fa-shopping-cart"></i> ตะกร้าสินค้าของคุณ</h2>
+        <div id="cart-list">
+            </div>
+        <div class="item-row" style="border:none; font-size: 1.2rem; font-weight: bold;">
+            <span>ราคารวมทั้งหมด:</span>
+            <span id="total-price" style="color: var(--primary);">0 บาท</span>
+        </div>
+        <button class="btn" onclick="navigateTo('payment-page')">ยืนยันและชำระเงิน</button>
+        <button class="btn btn-back" onclick="navigateTo('home-page')">ช้อปปิ้งต่อ</button>
+    </div>
+</section>
+
+<section id="payment-page" class="page">
+    <div class="summary-box" style="text-align: center;">
+        <h2>💳 ช่องทางชำระเงิน</h2>
+        <p>กรุณาสแกน QR Code ด้านล่าง</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SpaceTopupOrder" style="border: 10px solid white; border-radius: 10px; margin: 1rem 0;">
+        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; text-align: left; margin-bottom: 1rem;">
+            <p><strong>ขั้นตอน:</strong></p>
+            <ol>
+                <li>สแกนจ่ายเงินผ่าน App ธนาคาร</li>
+                <li>เมื่อจ่ายเสร็จ ระบบจะตรวจสอบอัตโนมัติ</li>
+                <li>รอรับไอเทมภายใน 5 นาที</li>
+            </ol>
+        </div>
+        <button class="btn" onclick="finishOrder()">แจ้งโอนเงินเรียบร้อย</button>
+    </div>
+</section>
+
+<script>
+    let cart = [];
+    let activeGame = "";
+
+    // ระบบเปลี่ยนหน้า
+    function navigateTo(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // หน้าเลือกแพ็กเกจ
+    function openPackage(gameName, img) {
+        activeGame = gameName;
+        document.getElementById('display-game-name').innerText = "เติมเกม " + gameName;
+        navigateTo('package-page');
+    }
+
+    // ระบบตะกร้า
+    function addToCart() {
+        const uid = document.getElementById('uid-input').value;
+        const ign = document.getElementById('ign-input').value;
+        const price = document.getElementById('price-select').value;
+
+        if(!uid || !ign) {
+            alert("⚠️ กรุณากรอก UID และชื่อในเกมให้ครบถ้วน!");
+            return;
+        }
+
+        const product = {
+            game: activeGame,
+            uid: uid,
+            ign: ign,
+            price: parseInt(price)
+        };
+
+        cart.push(product);
+        renderCart();
+        navigateTo('cart-page');
+        
+        // Reset fields
+        document.getElementById('uid-input').value = "";
+        document.getElementById('ign-input').value = "";
+    }
+
+    function renderCart() {
+        const list = document.getElementById('cart-list');
+        const badge = document.getElementById('cart-badge');
+        const totalDisp = document.getElementById('total-price');
+        
+        list.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            total += item.price;
+            list.innerHTML += `
+                <div class="item-row">
+                    <div>
+                        <strong>${item.game}</strong><br>
+                        <small style="color:#aaa">UID: ${item.uid} (${item.ign})</small>
+                    </div>
+                    <div style="color:var(--primary)">${item.price} ฿</div>
+                </div>
+            `;
+        });
+
+        badge.innerText = cart.length;
+        totalDisp.innerText = total + " บาท";
+    }
+
+    function finishOrder() {
+        alert("🛰️ ภารกิจสำเร็จ! ระบบกำลังนำส่งไอเทมผ่านอวกาศไปยัง ID: " + cart[0].uid);
+        cart = [];
+        renderCart();
+        navigateTo('home-page');
+    }
+</script>
+
+</body>
+</html>
